@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Unit tests (offline)
+        run: pytest tests/ -q
+      - name: Eval harness (offline mode; LLM runs locally with HF_TOKEN)
+        env:
+          DISABLE_LLM: "true"
+          HF_TOKEN: ""
+        run: python evals/run.py --quick --threshold 0.9
+
+  llm-evals:
+    # Full suite incl. LLM-as-judge — only when a token is available.
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && vars.HF_TOKEN != ''
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Full eval harness (LLM enabled)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python evals/run.py --threshold 0.6
+      - uses: actions/upload-artifact@v4
+        with:
+          path: eval_report.md

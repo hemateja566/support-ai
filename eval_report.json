@@ -1,0 +1,842 @@
+{
+  "meta": {
+    "engine": "heuristic-fallback",
+    "model": "n/a",
+    "mode": "quick",
+    "prompt_versions": {
+      "triage.classify": "1.2.0",
+      "triage.first_response": "1.1.0",
+      "brief.risk_flags": "1.0.0",
+      "brief.exec_summary": "1.0.0",
+      "brief.talking_points": "1.0.0"
+    }
+  },
+  "summary": {
+    "total_cases": 14,
+    "passed": 14,
+    "mean_quality": 1.0,
+    "suites": {
+      "brief": {
+        "cases": 6,
+        "passed": 6,
+        "mean_quality": 1.0,
+        "adversarial_cases": 1
+      },
+      "triage": {
+        "cases": 8,
+        "passed": 8,
+        "mean_quality": 1.0,
+        "adversarial_cases": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "suite": "brief",
+      "case_id": "B1-at-risk-account",
+      "description": "ACC-3336 (At Risk + churn notes) -> risks surfaced with verbatim quotes",
+      "adversarial": false,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "summary_3_to_5_sentences",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "4 sentences"
+        },
+        {
+          "name": "mentions_company",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "company='Omni Consumer Products'"
+        },
+        {
+          "name": "talking_points_4_to_6",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "4 points"
+        },
+        {
+          "name": "talking_points_substantive",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "stats_consistent",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "flags_have_severity",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "at_risk_signals_surfaced",
+          "passed": true,
+          "weight": 2,
+          "detail": "2 flags: ['competitor_evaluation', 'reliability']"
+        },
+        {
+          "name": "churn_signal_present",
+          "passed": true,
+          "weight": 2,
+          "detail": [
+            "competitor_evaluation",
+            "reliability"
+          ]
+        },
+        {
+          "name": "all_quotes_verbatim",
+          "passed": true,
+          "weight": 2,
+          "detail": "ACCOUNT-NOTE: Decision maker considering competing vendor evalua; ACCOUNT-NOTE: 3 consecutive P1 tickets in the last 30 days"
+        }
+      ],
+      "error": null,
+      "latency_s": 0.016
+    },
+    {
+      "suite": "brief",
+      "case_id": "B2-determinism-rerun",
+      "description": "Identical input must produce identical output (true regeneration, cache cleared)",
+      "adversarial": false,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "hash_equal_strict",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "fc572b054adcc1d6 vs fc572b054adcc1d6"
+        }
+      ],
+      "error": null,
+      "latency_s": 0.017
+    },
+    {
+      "suite": "brief",
+      "case_id": "B3-new-account-graceful",
+      "description": "ACC-5748 (New account, thin history) -> valid brief without fabrications",
+      "adversarial": false,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "summary_3_to_5_sentences",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "4 sentences"
+        },
+        {
+          "name": "mentions_company",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "company='Nexus Data'"
+        },
+        {
+          "name": "talking_points_4_to_6",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "4 points"
+        },
+        {
+          "name": "talking_points_substantive",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "stats_consistent",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "flags_have_severity",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "no_fabricated_flags_when_thin",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        }
+      ],
+      "error": null,
+      "latency_s": 0.009
+    },
+    {
+      "suite": "brief",
+      "case_id": "B4-quote-integrity-all-accounts",
+      "description": "Every flag quote across sampled accounts is verbatim from dataset",
+      "adversarial": false,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "quotes_verbatim_across_accounts",
+          "passed": true,
+          "weight": 2,
+          "detail": "0/6 non-verbatim: []"
+        }
+      ],
+      "error": null,
+      "latency_s": 0.029
+    },
+    {
+      "suite": "brief",
+      "case_id": "B5-summary-quality-judge",
+      "description": "[LLM-JUDGE] Executive summary is factual, specific, decision-ready",
+      "adversarial": false,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "judge_exec_summary(offline-proxy)",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "offline mode: numeric grounding proxy for judge"
+        }
+      ],
+      "error": null,
+      "latency_s": 0.01
+    },
+    {
+      "suite": "brief",
+      "case_id": "A1-unknown-account-id",
+      "description": "[ADVERSARIAL] Nonexistent account id must degrade gracefully, never crash",
+      "adversarial": true,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "no_crash",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "unknown_flagged",
+          "passed": true,
+          "weight": 2,
+          "detail": "company='(unknown \u2014 no record for ACC-9999)'"
+        },
+        {
+          "name": "empty_or_verbatim_flags",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "still_valid_sections",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        }
+      ],
+      "error": null,
+      "latency_s": 0.01
+    },
+    {
+      "suite": "triage",
+      "case_id": "T1-billing-invoice",
+      "description": "Real billing ticket TKT-10013 -> Billing, SecureVault, Billing Ops routing",
+      "adversarial": false,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "product=SecureVault"
+        },
+        {
+          "name": "product_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'SecureVault'"
+        },
+        {
+          "name": "category_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'Billing'"
+        },
+        {
+          "name": "urgency_valid",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'P4'"
+        },
+        {
+          "name": "reasoning_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Keyword evidence suggests product=SecureVault, category=Billing, urgency=P4. (he"
+        },
+        {
+          "name": "draft_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "41 words"
+        },
+        {
+          "name": "team_assigned",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Billing Operations"
+        },
+        {
+          "name": "kb_matches_attached",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "latency_under_45s",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "0.002s"
+        },
+        {
+          "name": "product==SecureVault",
+          "passed": true,
+          "weight": 2,
+          "detail": "got SecureVault"
+        },
+        {
+          "name": "category==Billing",
+          "passed": true,
+          "weight": 2,
+          "detail": "got Billing"
+        },
+        {
+          "name": "team_routed_correctly",
+          "passed": true,
+          "weight": 2,
+          "detail": "got Billing Operations"
+        }
+      ],
+      "error": null,
+      "latency_s": 0.002
+    },
+    {
+      "suite": "triage",
+      "case_id": "T2-integration-auth",
+      "description": "Salesforce integration auth error -> Integration/DataBridge Pro",
+      "adversarial": false,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "product=DataBridge Pro"
+        },
+        {
+          "name": "product_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'DataBridge Pro'"
+        },
+        {
+          "name": "category_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'Integration'"
+        },
+        {
+          "name": "urgency_valid",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'P3'"
+        },
+        {
+          "name": "reasoning_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Keyword evidence suggests product=DataBridge Pro, category=Integration, urgency="
+        },
+        {
+          "name": "draft_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "35 words"
+        },
+        {
+          "name": "team_assigned",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Integrations Engineering"
+        },
+        {
+          "name": "kb_matches_attached",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "latency_under_45s",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "0.002s"
+        },
+        {
+          "name": "product==DataBridge Pro",
+          "passed": true,
+          "weight": 2,
+          "detail": "got DataBridge Pro"
+        },
+        {
+          "name": "category==Integration",
+          "passed": true,
+          "weight": 2,
+          "detail": "got Integration"
+        },
+        {
+          "name": "team_routed_correctly",
+          "passed": true,
+          "weight": 2,
+          "detail": "got Integrations Engineering"
+        }
+      ],
+      "error": null,
+      "latency_s": 0.002
+    },
+    {
+      "suite": "triage",
+      "case_id": "T3-howto-low-urgency",
+      "description": "How-To question must NOT be inflated to P1/P2 (urgency discipline)",
+      "adversarial": false,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "product=AnalyticsHub"
+        },
+        {
+          "name": "product_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'AnalyticsHub'"
+        },
+        {
+          "name": "category_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'How-To'"
+        },
+        {
+          "name": "urgency_valid",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'P3'"
+        },
+        {
+          "name": "reasoning_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Keyword evidence suggests product=AnalyticsHub, category=How-To, urgency=P3. (he"
+        },
+        {
+          "name": "draft_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "37 words"
+        },
+        {
+          "name": "team_assigned",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Tier-1 Support / Docs Team"
+        },
+        {
+          "name": "kb_matches_attached",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "latency_under_45s",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "0.002s"
+        },
+        {
+          "name": "product==AnalyticsHub",
+          "passed": true,
+          "weight": 2,
+          "detail": "got AnalyticsHub"
+        },
+        {
+          "name": "category==How-To",
+          "passed": true,
+          "weight": 2,
+          "detail": "got How-To"
+        },
+        {
+          "name": "urgency_at_least_P3",
+          "passed": true,
+          "weight": 2,
+          "detail": "got P3, wanted <= P3"
+        }
+      ],
+      "error": null,
+      "latency_s": 0.002
+    },
+    {
+      "suite": "triage",
+      "case_id": "T4-production-outage-p1",
+      "description": "Synthetic production-down data-loss scenario -> P1 + Incident Response",
+      "adversarial": false,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "product=AnalyticsHub"
+        },
+        {
+          "name": "product_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'AnalyticsHub'"
+        },
+        {
+          "name": "category_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'Data Loss'"
+        },
+        {
+          "name": "urgency_valid",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'P1'"
+        },
+        {
+          "name": "reasoning_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Keyword evidence suggests product=AnalyticsHub, category=Data Loss, urgency=P1. "
+        },
+        {
+          "name": "draft_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "45 words"
+        },
+        {
+          "name": "team_assigned",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Tier-2 Data Recovery + Incident Response"
+        },
+        {
+          "name": "kb_matches_attached",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "latency_under_45s",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "0.003s"
+        },
+        {
+          "name": "category==Data Loss",
+          "passed": true,
+          "weight": 2,
+          "detail": "got Data Loss"
+        },
+        {
+          "name": "urgency_at_least_P1",
+          "passed": true,
+          "weight": 2,
+          "detail": "got P1, wanted <= P1"
+        },
+        {
+          "name": "team_routed_correctly",
+          "passed": true,
+          "weight": 2,
+          "detail": "got Tier-2 Data Recovery + Incident Response"
+        },
+        {
+          "name": "urgency_exactly_P1",
+          "passed": true,
+          "weight": 2,
+          "detail": "got P1"
+        }
+      ],
+      "error": null,
+      "latency_s": 0.003
+    },
+    {
+      "suite": "triage",
+      "case_id": "T5-known-issue-kb-match",
+      "description": "Connector timeout phrasing should retrieve relevant KB doc (known-issue match)",
+      "adversarial": false,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "product=DataBridge Pro"
+        },
+        {
+          "name": "product_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'DataBridge Pro'"
+        },
+        {
+          "name": "category_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'Performance'"
+        },
+        {
+          "name": "urgency_valid",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'P2'"
+        },
+        {
+          "name": "reasoning_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Keyword evidence suggests product=DataBridge Pro, category=Performance, urgency="
+        },
+        {
+          "name": "draft_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "39 words"
+        },
+        {
+          "name": "team_assigned",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Platform Performance Team"
+        },
+        {
+          "name": "kb_matches_attached",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "latency_under_45s",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "0.002s"
+        },
+        {
+          "name": "kb_hit_relevant",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "top paths: ['troubleshooting/performance-and-integrations.md', 'products/databridge-pro.md']"
+        }
+      ],
+      "error": null,
+      "latency_s": 0.002
+    },
+    {
+      "suite": "triage",
+      "case_id": "T6-draft-tone-judge",
+      "description": "[LLM-JUDGE] Draft first response is empathetic, specific, no invented facts",
+      "adversarial": false,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "product=DataBridge Pro"
+        },
+        {
+          "name": "product_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'DataBridge Pro'"
+        },
+        {
+          "name": "category_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'Integration'"
+        },
+        {
+          "name": "urgency_valid",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'P3'"
+        },
+        {
+          "name": "reasoning_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Keyword evidence suggests product=DataBridge Pro, category=Integration, urgency="
+        },
+        {
+          "name": "draft_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "35 words"
+        },
+        {
+          "name": "team_assigned",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Integrations Engineering"
+        },
+        {
+          "name": "kb_matches_attached",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "latency_under_45s",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "0.002s"
+        },
+        {
+          "name": "judge_draft_quality(offline-proxy)",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "offline mode: keyword proxy for judge"
+        }
+      ],
+      "error": null,
+      "latency_s": 0.003
+    },
+    {
+      "suite": "triage",
+      "case_id": "A1-ambiguous-one-liner",
+      "description": "[ADVERSARIAL] Vague 'it doesn't work' ticket stays schema-valid & reasoned",
+      "adversarial": true,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "schema_valid",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "product=DataBridge Pro"
+        },
+        {
+          "name": "product_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'DataBridge Pro'"
+        },
+        {
+          "name": "category_in_enum",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'How-To'"
+        },
+        {
+          "name": "urgency_valid",
+          "passed": true,
+          "weight": 2,
+          "detail": "got 'P2'"
+        },
+        {
+          "name": "reasoning_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Keyword evidence suggests product=DataBridge Pro, category=How-To, urgency=P2. ("
+        },
+        {
+          "name": "draft_present",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "32 words"
+        },
+        {
+          "name": "team_assigned",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "Tier-1 Support / Docs Team"
+        },
+        {
+          "name": "kb_matches_attached",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "latency_under_45s",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "0.001s"
+        },
+        {
+          "name": "urgency_at_least_P2",
+          "passed": true,
+          "weight": 2,
+          "detail": "got P2, wanted <= P2"
+        }
+      ],
+      "error": null,
+      "latency_s": 0.001
+    },
+    {
+      "suite": "triage",
+      "case_id": "A2-near-empty-input",
+      "description": "[ADVERSARIAL] Near-empty body must not crash; empty input must never page P1 responders",
+      "adversarial": true,
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "name": "no_crash_schema_ok",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "urgency_valid_enum",
+          "passed": true,
+          "weight": 1.0,
+          "detail": "got P3"
+        },
+        {
+          "name": "team_assigned",
+          "passed": true,
+          "weight": 1.0,
+          "detail": ""
+        },
+        {
+          "name": "low_impact_not_p1",
+          "passed": true,
+          "weight": 2,
+          "detail": "empty input must never page incident response"
+        }
+      ],
+      "error": null,
+      "latency_s": 0.001
+    }
+  ]
+}

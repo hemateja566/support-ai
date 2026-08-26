@@ -1,0 +1,14 @@
+# Core pipeline
+requests>=2.31
+pydantic>=2.5
+python-dotenv>=1.0
+
+# REST API (Task 1 endpoint)
+fastapi>=0.110
+uvicorn>=0.29
+
+# Bonus UI demo
+streamlit>=1.35
+
+# Dev / evals
+pytest>=8.0
